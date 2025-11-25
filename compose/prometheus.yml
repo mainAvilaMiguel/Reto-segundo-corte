@@ -1,0 +1,18 @@
+global:
+  scrape_interval: 5s
+
+scrape_configs:
+  - job_name: 'mis_microservicios'
+    metrics_path: '/actuator/prometheus'
+    static_configs:
+      - targets: [
+          'host.docker.internal:9093', 
+          'host.docker.internal:9095',  
+          'host.docker.internal:9091',  
+          'host.docker.internal:9094'
+        ]
+
+    metric_relabel_configs:
+      - source_labels: [__name__]
+        regex: 'up|process_cpu_usage|jvm_memory_used_bytes|http_server_requests_seconds.*'
+        action: keep
